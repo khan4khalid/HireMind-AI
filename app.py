@@ -16,12 +16,15 @@ ALLOWED_EXTENTIONS=[".pdf"]
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template(
+        "index.html",
+        analysis=None
+    )
 
 
 @app.route("/uploads",methods=["POST"])
 def upload_file():
-    file=request.files.get("resume")
+    file=request.files.get("the_file")
     
     if file is None or file.filename=="":
         return "Please select a PDF"
@@ -48,7 +51,10 @@ def upload_file():
         
         analysis=analyze_resume(resume_text)
 
-        return analysis
+        return render_template(
+            "index.html",
+            analysis=analysis
+        )
     else:
         return "Not a Resume"
 
